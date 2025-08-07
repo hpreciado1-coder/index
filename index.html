@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+</head>
+<body>
+   
+    <style>
+     #imagen {
+        background-color: rgb(238, 233, 233);
+        height: 400px;
+        padding: 15px 30px;
+        margin: auto;
+        text-align: center;
+        background-image: url('');
+        cursor: pointer;
+        line-height: 400px;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        color: black;
+
+
+    }
+
+    img.preview {
+      height: 60px;
+      margin: 5px  20px;
+      cursor: pointer;
+
+    }
+    body {
+        color: rgba(70, 209, 42, 0.171);
+        background-color: rgb(88, 206, 88);
+
+    }
+    </style>
+
+<div id="imagen">Pase el ratón por encima de una imagen para mostrarla aquí</div>
+
+
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_3042.webp" alt="paisaje1" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_5955.webp" alt="paisaje2" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_4585.webp" alt="paisaje3" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_10184.webp" alt="paisaje4" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_11891.webp" alt="paisaje5" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<img class="preview" src="https://www.xtrafondos.com/thumbs/webp/1_4419.webp" alt="paisaje6" onmouseover="upDate(this)" onmouseout="deshacer()">
+
+<script>
+
+function upDate(previewPic) {
+    console.log("evento disparado: onmouseover");
+    console.log("Fuente (src): " + previewPic.src);
+    console.log("texto alternativo (alt): " + previewPic.alt);
+
+    const imagenDiv = document.getElementById("imagen");
+    imagenDiv.innerHTML = previewPic.alt;
+    imagenDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+}
+
+function deshacer() {
+    const imagenDiv = document.getElementById("imagen");
+    imagenDiv.style.backgroundImage = "url('')";
+    imagenDiv.innerHTML = "Pase el ratón por encima de una imagen para mostrarla aquí";
+}
+
+// ✅ FUNCION CORRECTA para agregar tabindex y eventos focus/blur
+function addTabFocusEvents() {
+    const imagenes = document.querySelectorAll('img.preview');
+
+    for (let i = 0; i < imagenes.length; i++) {
+        const img = imagenes[i];
+        img.setAttribute('tabindex', '0'); // Hacer la imagen accesible por teclado
+
+        // Evento onfocus
+        img.addEventListener('focus', function() {
+            console.log('evento disparado: onfocus');
+            upDate(img); // Simula el hover al enfocar con teclado
+        });
+
+        // Evento onblur
+        img.addEventListener('blur', function() {
+            console.log('evento disparado: onblur');
+            deshacer(); // Simula quitar el hover al perder el foco
+        });
+    }
+}
+function setupKeyboardNavigation() {
+    const imagenes = document.querySelectorAll('img.preview');
+    let currentIndex = 0;
+
+    // Dar foco a la primera imagen al inicio
+    if (imagenes.length > 0) {
+        imagenes[0].focus();
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+            // Mover a la siguiente imagen
+            if (currentIndex < imagenes.length - 1) {
+                currentIndex++;
+                imagenes[currentIndex].focus();
+            }
+        } else if (e.key === 'ArrowLeft') {
+            // Mover a la imagen anterior
+            if (currentIndex > 0) {
+                currentIndex--;
+                imagenes[currentIndex].focus();
+            }
+        }
+    });
+}
+
+
+window.addEventListener('load', function() {
+    console.log("Evento onload disparado");
+    addTabFocusEvents();
+    setupKeyboardNavigation(); // <-- añadir esto
+});
+
+</script>
+
+</body>
+</html>
+
